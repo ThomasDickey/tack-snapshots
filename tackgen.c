@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2020,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -21,7 +21,7 @@
 
 #include <tackcfg.h>
 
-/* $Id: tackgen.c,v 1.15 2025/04/27 20:43:38 tom Exp $ */
+/* $Id: tackgen.c,v 1.17 2026/11/14 21:11:18 tom Exp $ */
 
 #define DATA_FMT "DATA(\t%3d,\t\"%s\",%s%s%s),\t/* %s */\n"
 
@@ -82,7 +82,7 @@ show_count(size_t num, const char *tag)
 }
 
 int
-main(void)
+main(int argc GCC_UNUSED, char *argv[])
 {
     size_t s, d;
     size_t num_b = 0;
@@ -107,6 +107,10 @@ main(void)
     num_values = num_b + num_n + num_s;
 
     values = calloc(num_values + 1, sizeof(DATA));
+    if (values == NULL) {
+	perror(argv[0]);
+	exit(EXIT_FAILURE);
+    }
 
     d = 0;
     for (s = 0; boolnames[s] != NULL; ++s) {

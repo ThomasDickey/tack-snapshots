@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2020,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -19,10 +19,11 @@
 ** Boston, MA 02110-1301, USA
 */
 
+#include <tackcfg.h>
 #include <tack.h>
 #include <time.h>
 
-MODULE_ID("$Id: sync.c,v 1.23 2025/04/29 08:14:28 tom Exp $")
+MODULE_ID("$Id: sync.c,v 1.24 2026/11/14 19:42:15 tom Exp $")
 
 /* terminal-synchronization and performance tests */
 
@@ -217,7 +218,6 @@ probe_response(const char *command, const char *respond)
 {
     NCURSES_CONST char *command_cap = safe_tgets(command);
     NCURSES_CONST char *respond_cap = safe_tgets(respond);
-    int len;
     int code = 0;
 
     if (command_cap == NULL || respond_cap == NULL) {
@@ -244,6 +244,8 @@ probe_response(const char *command, const char *respond)
 	    sprintf(temp, "Length of %s %d.", respond, (int) strlen(tty_ACK));
 	    ptextln(temp);
 	} else {
+	    int len;
+
 	    tty_can_sync = SYNC_TESTED;
 	    if ((len = (int) strlen(tty_ACK)) == 1) {
 		/* single character acknowledge string */

@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2024,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -23,7 +23,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 
-MODULE_ID("$Id: tack.c,v 1.45 2025/04/29 20:03:37 tom Exp $")
+MODULE_ID("$Id: tack.c,v 1.46 2026/11/14 19:42:15 tom Exp $")
 
 /*
    This program is designed to test terminfo, not curses.  Therefore
@@ -570,7 +570,7 @@ print_version(void)
 	   MAJOR_VERSION,
 	   MINOR_VERSION,
 	   PATCH_VERSION);
-    printf("Copyright 2017-2025 Thomas E. Dickey\n");
+    printf("Copyright 2017-2026 Thomas E. Dickey\n");
     printf("Copyright 1997-2017 Free Software Foundation, Inc.\n");
     printf("Tack comes with NO WARRANTY, to the extent permitted by law.\n");
     printf("You may redistribute copies of Tack under the terms of the GNU General Public\n");
@@ -602,7 +602,7 @@ TackMsg(const char *fmt, ...)
 static char *
 validate_term(char *value)
 {
-    char *result = NULL;
+    const char *result = NULL;
     if (value != NULL && *value != '\0' && strlen(value) <= 128) {
 	int n;
 	result = value;

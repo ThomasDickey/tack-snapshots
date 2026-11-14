@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2020,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -23,7 +23,7 @@
 #include <tack.h>
 #include <time.h>
 
-MODULE_ID("$Id: output.c,v 1.32 2025/04/26 23:32:16 tom Exp $")
+MODULE_ID("$Id: output.c,v 1.33 2026/11/14 19:42:15 tom Exp $")
 
 /* globals */
 long char_sent;			/* number of characters sent */
@@ -664,8 +664,6 @@ expand_command(const char *c)
 void
 go_home(void)
 {
-    int i;
-
     if (cursor_home)
 	tt_putp(cursor_home);
     else if (cursor_address)
@@ -674,6 +672,8 @@ go_home(void)
 	put_cr();
 	tt_putparm(row_address, 1, 0, 0);
     } else if (cursor_up && cursor_to_ll) {
+	int i;
+
 	tt_putp(cursor_to_ll);
 	for (i = 1; i < lines; i++) {
 	    tt_putp(cursor_up);
@@ -690,8 +690,6 @@ void
 home_down(void)
 {				/* move the cursor to the lower left hand
 				   corner */
-    int i;
-
     if (cursor_to_ll)
 	tt_putp(cursor_to_ll);
     else if (cursor_address)
@@ -700,6 +698,8 @@ home_down(void)
 	put_cr();
 	tt_putparm(row_address, 1, lines - 1, 0);
     } else if (cursor_down && cursor_home) {
+	int i;
+
 	tt_putp(cursor_home);
 	for (i = 1; i < lines; i++)
 	    tt_putp(cursor_down);
@@ -712,8 +712,6 @@ home_down(void)
 void
 put_clear(void)
 {				/* clear the screen */
-    int i;
-
     if (debug_fp) {
 	fprintf(debug_fp, "put_clear:\n");
     }
@@ -723,6 +721,8 @@ put_clear(void)
 	go_home();
 	tt_tputs(clr_eos, lines);
     } else if (scroll_forward && !over_strike && (can_go_home || cursor_up)) {
+	int i;
+
 	/* clear the screen by scrolling */
 	put_cr();
 	if (cursor_to_ll) {

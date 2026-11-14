@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2024,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2013,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -26,7 +26,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: init.c,v 1.47 2025/05/03 13:09:05 tom Exp $")
+MODULE_ID("$Id: init.c,v 1.48 2026/11/14 19:41:08 tom Exp $")
 
 FILE *debug_fp;
 char temp[TEMP_SIZE];
@@ -151,7 +151,7 @@ reset_init(void)
 void
 display_basic(void)
 {
-    char *s;
+    const char *s;
     put_str("Name: ");
     put_str(termname());
     if ((s = longname()) != NULL) {

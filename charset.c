@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2024,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: charset.c,v 1.30 2025/04/26 23:31:35 tom Exp $")
+MODULE_ID("$Id: charset.c,v 1.31 2026/11/14 19:41:08 tom Exp $")
 
 /*
 	Menu definitions for alternate character set and SGR tests.
@@ -125,7 +125,7 @@ charset_status(
 		  int *ch)
 {
     int i, max;
-    char *s;
+    const char *s;
     static const char m[] = "*** status line *** 123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.";
 
     if (has_status_line != 1) {
@@ -159,7 +159,7 @@ charset_eslok(
 		 int *ch)
 {
     int i, max;
-    char *s;
+    const char *s;
     static const char m[] = "*** status line *** 123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.123456789.";
 
     if (has_status_line != 1) {

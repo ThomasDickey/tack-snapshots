@@ -1,3 +1,41 @@
+2026-11-14  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* package/debian/copyright, package/debian/changelog, package/tack.spec,
+	  tack.h:
+	bump
+
+	* tackgen.c: gcc warning
+
+	* edit.c, tackgen.c: cppcheck
+
+	* tack.h: bump
+
+	* modes.c, output.c, scan.c, sync.c, sysdep.c, tack.c: cppcheck
+
+	* aclocal.m4: bump
+
+	* ansi.c, charset.c, color.c, fun.c, init.c: cppcheck
+
+	* tackcfg.h:
+	corrected ifdef which controls whether terminfo can be edited and also
+	whether extended names are supported
+
+	* configure: regen
+
+	* aclocal.m4: fix a typo
+
+	* configure: regen
+
+	* package/debian/changelog, package/tack.spec, tack.h: bump
+
+2026-05-17  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* config.guess, config.sub: update to 2026-05-17
+
+2026-04-20  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* aclocal.m4: resync with my-autoconf
+
 2025-12-10  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* package/debian/changelog, package/tack.spec, tack.h: bump
@@ -75,7 +113,7 @@
 
 	* edit.c, tackgen.c: split-out tackcfg.h
 
-	* tackcfg.h: RCS_BASE
+	* tackcfg.h: configuration details common to tack/tackgen
 
 	* init.c: split-out tackcfg.h
 	also, modify logic for XR/RV to only show those in summary if both the
@@ -1618,7 +1656,7 @@
 	replace calls to _nc_find_entry + _nc_get_hash_table with generated tackgen.h
 	wrapper
 
-	* tackgen.c: RCS_BASE
+	* tackgen.c: generate a table of terminfo information
 
 	* modules: add tackgen program, used to generate tackgen.h for edit.c
 
@@ -2048,17 +2086,18 @@
 
 2010-09-04  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* package/tack.spec, package/debian/rules, package/debian/docs,
-	  package/debian/copyright, package/debian/control,
-	  package/debian/watch, package/debian/changelog,
-	  package/debian/source/format:
-	RCS_BASE
+	* package/tack.spec: RPM build-script for tack
+
+	* package/debian/rules, package/debian/docs, package/debian/copyright,
+	  package/debian/control, package/debian/watch,
+	  package/debian/changelog, package/debian/source/format:
+	Debian build-script for tack
 
 	* tack.c, tack.h: add patch-date to version message
 
 2010-09-03  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* AUTHORS: RCS_BASE
+	* AUTHORS: helper for 'credits' script
 
 	* sysdep.c, sync.c, init.c, fun.c, output.c, scan.c, control.c:
 	gcc-warnings
@@ -2085,7 +2124,7 @@
 
 2010-04-20  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* package/debian/compat: RCS_BASE
+	* package/debian/compat: Debian build-script for tack
 
 2009-12-26  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -2211,7 +2250,7 @@
 
 2007-03-25  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* mkdirs.sh: RCS_BASE
+	* mkdirs.sh: renamed from mkinstalldirs
 
 2007-01-28  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -2235,7 +2274,7 @@
 
 	* Makefile.in: FROM_KEYS
 
-	* configure: RCS_BASE
+	* configure: configure script (generated)
 
 	* configure.in, aclocal.m4: FROM_KEYS
 
@@ -2245,11 +2284,11 @@
 
 2006-12-22  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* config.guess: RCS_BASE
+	* config.guess: configure-script utility
 
 2006-12-08  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* config.sub: RCS_BASE
+	* config.sub: configure-script utility
 
 2006-11-25  Thomas E. Dickey  <dickey@invisible-island.net>
 
@@ -2289,11 +2328,11 @@
 
 2002-06-29  Thomas E. Dickey  <dickey@invisible-island.net>
 
-	* mkinstalldirs: RCS_BASE
+	* mkinstalldirs:
 
 2001-06-22  Thomas E. Dickey  <dickey@clark.net>
 
-	* install-sh: RCS_BASE
+	* install-sh:
 
 1999-02-07  Thomas E. Dickey  <dickey@clark.net>
 

@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2022,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2013,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: fun.c,v 1.33 2025/04/26 23:31:56 tom Exp $")
+MODULE_ID("$Id: fun.c,v 1.34 2026/11/14 19:41:08 tom Exp $")
 
 #define COPY_1(target, source) sprintf(target, "%.*s", (int)sizeof(target) - 1, source)
 
@@ -379,7 +379,7 @@ static int
 found_exit(char *keybuf, int hx, int cc)
 {				/* return true if the user wants to exit */
     int j;
-    char *s;
+    const char *s;
 
     if (scan_mode) {
 	if (*keybuf == '\0') {

@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2024,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -24,7 +24,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: edit.c,v 1.54 2025/12/11 00:21:20 tom Exp $")
+MODULE_ID("$Id: edit.c,v 1.55 2026/11/14 20:24:18 tom Exp $")
 
 /*
  * These are adapted from tic.h
@@ -77,9 +77,16 @@ alloc_arrays(void)
 	flag_numbers = (char *) calloc((size_t) MAX_NUMBERS, sizeof(char));
     }
     if (flag_strings == NULL) {
-	label_strings = (int *) calloc((size_t) MAX_STRINGS, sizeof(int));
 	flag_strings = (char *) calloc((size_t) MAX_STRINGS, sizeof(char));
     }
+    if (label_strings == NULL) {
+	label_strings = (int *) calloc((size_t) MAX_STRINGS, sizeof(int));
+    }
+    if (flag_boolean == NULL
+	|| flag_numbers == NULL
+	|| label_strings == NULL
+	|| flag_strings == NULL)
+	bye_kids(EXIT_FAILURE);
 }
 
 static int
@@ -444,7 +451,7 @@ cap_index(
 	char name[NAME_SIZE];
 
 	for (j = 0;; s++) {
-	    int ch = name[j] = *s;
+	    int ch = *s;
 	    if (ch == ' ' || ch == ')' || ch == '(' || ch == 0) {
 		if (j) {
 		    NAME_TABLE const *nt;
@@ -852,10 +859,7 @@ form_terminfo(const char *srcp)
 	} else if (ch == ',' || ch == ':' || ch == '^') {
 	    buffer[bufp++] = '\\';
 	    buffer[bufp++] = (char) ch;
-	} else if (REALPRINT(str)
-		   && (ch != ','
-		       && ch != ':'
-		       && ch != '^')) {
+	} else if (REALPRINT(str)) {
 	    buffer[bufp++] = (char) ch;
 	} else if (ch == '\r') {
 	    buffer[bufp++] = '\\';
@@ -1041,7 +1045,7 @@ show_info(
 #define next_char() UChar(*source++)
 
 static void
-scan_terminfo(const char *source, char *target, char *last)
+scan_terminfo(const char *source, char *target, const char *last)
 {
     int number = 0;
     int i, c;
@@ -1049,10 +1053,8 @@ scan_terminfo(const char *source, char *target, char *last)
 
     while ((c = next_char()) != '\0') {
 	if (target >= (last - 1)) {
-	    if (c != '\0') {
-		while ((c = next_char()) != ',' && c != '\0') {
-		    ;
-		}
+	    while ((c = next_char()) != ',' && c != '\0') {
+		;
 	    }
 	    break;
 	}
@@ -1265,7 +1267,8 @@ show_value(
     switch (nt->nt_type) {
     case STRING:
 	scan_terminfo(buf, tmp, tmp + sizeof(tmp));
-	s = (char *) malloc(strlen(tmp) + 1);
+	if ((s = malloc(strlen(tmp) + 1)) == NULL)
+	    bye_kids(EXIT_FAILURE);
 	strcpy(s, tmp);
 	set_newer_string(nt->nt_index, s);
 	sprintf(temp, "new string value  %s", nt->nt_name);
@@ -1405,7 +1408,8 @@ change_one_entry(
     NAME_TABLE const *nt;
     int i, j, x, star, slash, v, dot, ch;
     const char *s;
-    char *t, *p;
+    char *t;
+    const char *p;
     const char *current_string;
     char buf[TEMP_SIZE];
     char pad[TEMP_SIZE];
@@ -1437,7 +1441,8 @@ change_one_entry(
 	ptextln("That string is not currently defined.  Please enter a new value, including the padding delay:");
 	read_string(buf, sizeof(buf));
 	scan_terminfo(buf, pad, pad + sizeof(pad));
-	t = (char *) malloc(strlen(pad) + 1);
+	if ((t = malloc(strlen(pad) + 1)) == NULL)
+	    bye_kids(EXIT_FAILURE);
 	strcpy(t, pad);
 	set_newer_string(x, t);
 	sprintf(temp, "new string value  %s", STR_NAME(x));

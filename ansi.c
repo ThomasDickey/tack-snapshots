@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2024,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: ansi.c,v 1.23 2025/04/26 23:31:35 tom Exp $")
+MODULE_ID("$Id: ansi.c,v 1.24 2026/11/14 19:41:08 tom Exp $")
 
 /*
  * Standalone tests for ANSI terminals.  Three entry points:
@@ -220,7 +220,7 @@ read_reports(void)
     terminal_class = tc = 0;
     for (i = 0; report_list[i].text; i++, lc++) {
 	int j, vcr;
-	char *s;
+	const char *s;
 
 	if (terminal_class < report_list[i].lvl &&
 	    tc < report_list[i].lvl) {
@@ -307,7 +307,7 @@ static int
 request_cfss(void)
 {
     int i, j, k, l, ch;
-    char *s;
+    const char *s;
 
     put_clear();
     ptextln("Request                         Expected  Received");
@@ -423,7 +423,7 @@ terminal_state(void)
 	{"", "<", "=", ">", "?", NULL};
 
 	int i, j, k, l;
-	char *s;
+	const char *s;
 	char buf[256];
 
 	int mode_puc[MAX_MODES];
@@ -782,7 +782,7 @@ select_bank(const char *bank)
 **	print the ANSI graphics characters
 */
 static void
-show_characters(char *bank, int bias)
+show_characters(const char *bank, int bias)
 {
     int i;
 

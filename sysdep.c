@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2021,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2010,2012 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -45,7 +45,7 @@
 #endif
 #endif
 
-MODULE_ID("$Id: sysdep.c,v 1.42 2025/05/03 17:34:24 tom Exp $")
+MODULE_ID("$Id: sysdep.c,v 1.43 2026/11/14 19:42:15 tom Exp $")
 
 #ifdef TERMIOS
 #define PUT_TTY(fd, buf) tcsetattr(fd, TCSAFLUSH, buf)
@@ -75,7 +75,7 @@ int nodelay_read;		/* TRUE if NDELAY is set */
 
 static TTY old_modes, new_modes;
 
-void catchsig(void);
+static void catchsig(void);
 
 /*
  * These are a sneaky way of conditionalizing bit unsets so strict-POSIX
@@ -498,7 +498,7 @@ onintr(int sig GCC_UNUSED)
  *
  * catchsig simply returns
  */
-void
+static void
 catchsig(void)
 {
     if ((signal(SIGINT, SIG_IGN)) == SIG_DFL)

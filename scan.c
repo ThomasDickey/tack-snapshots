@@ -1,5 +1,5 @@
 /*
-** Copyright 2017,2020 Thomas E. Dickey
+** Copyright 2017-2020,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2013 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -22,7 +22,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: scan.c,v 1.17 2020/02/02 15:30:33 tom Exp $")
+MODULE_ID("$Id: scan.c,v 1.18 2026/11/14 19:42:15 tom Exp $")
 
 size_t scan_max;		/* length of longest scan code */
 char **scan_up, **scan_down, **scan_name;
@@ -73,7 +73,6 @@ scan_key(void)
 	}
 	for (j = 0; scan_down[j]; j++) {
 	    if (i == scan_length[j] && !strcmp(buf, scan_down[j])) {
-		i = 0;
 		shift_state |= scan_value[j];
 		ch = (int) scan_value[j];
 		if (ch == CAPS_LOCK)

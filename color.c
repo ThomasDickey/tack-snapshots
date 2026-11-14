@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2024,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2012,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: color.c,v 1.20 2025/04/26 23:31:35 tom Exp $")
+MODULE_ID("$Id: color.c,v 1.21 2026/11/14 19:41:08 tom Exp $")
 
 /*
  * Color terminal tests.  Has only one entry point: test_color().
@@ -131,8 +131,6 @@ new_color(
 	     int bg,
 	     int hungry)
 {				/* change the color to fg and bg. */
-    int i;
-
     if (hungry) {
 	eat_cookie();
     }
@@ -146,6 +144,8 @@ new_color(
 	tc_putp(TPARM_1(set_foreground, color_trans(fg)));
 	tc_putp(TPARM_1(set_background, color_trans(bg)));
     } else {			/* set color pair */
+	int i;
+
 	for (i = 0; i < pairs_used; i++) {
 	    if (fg_color[i] == fg && bg_color[i] == bg) {
 		tc_putp(TPARM_1(set_color_pair, i));

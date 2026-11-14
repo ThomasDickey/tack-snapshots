@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2020,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2010,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: modes.c,v 1.15 2025/04/26 23:32:09 tom Exp $")
+MODULE_ID("$Id: modes.c,v 1.16 2026/11/14 19:42:15 tom Exp $")
 
 /*
  * Tests boolean flags and terminal modes.
@@ -104,13 +104,15 @@ subtest_smam(
 		int *state,
 		int *ch)
 {
-    int i, j;
+    int j;
 
     if (!enter_am_mode) {
 	ptext("(smam) not present.  ");
     } else if (!can_go_home) {
 	ptext("(smam) not tested, no way to home cursor.  ");
     } else if (over_strike) {
+	int i;
+
 	put_clear();
 	go_home();
 	tc_putp(enter_am_mode);
@@ -150,11 +152,13 @@ subtest_am(
 	      int *state,
 	      int *ch)
 {
-    int i, j;
+    int j;
 
     if (!can_go_home) {
 	ptextln("(am) not tested, no way to home cursor.  ");
     } else if (over_strike) {
+	int i;
+
 	put_clear();
 	go_home();
 	ptext("\n(am) should ");
@@ -330,13 +334,13 @@ subtest_tbc(
 	       int *state,
 	       int *ch)
 {
-    int tabat;			/* the tab spacing we end up with */
-    int i;
-
     if (clear_all_tabs && !set_tab) {
 	ptext("(tbc) Clear-all-tabs is defined but (hts) set-tab is not.  ");
 	ptext("Once the tabs are cleared there is no way to set them.  ");
     } else if (clear_all_tabs) {
+	int tabat;		/* the tab spacing we end up with */
+	int i;
+
 	tabat = set_tab ? 8 : init_tabs;
 	tc_putp(clear_all_tabs);
 	ptext("Clear tabs (tbc)");

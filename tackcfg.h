@@ -1,5 +1,5 @@
 /*
-** Copyright 2025 Thomas E. Dickey
+** Copyright 2025,2026 Thomas E. Dickey
 **
 ** This file is part of TACK.
 **
@@ -18,7 +18,7 @@
 ** Boston, MA 02110-1301, USA
 */
 
-/* $Id: tackcfg.h,v 1.2 2025/12/11 00:15:40 tom Exp $ */
+/* $Id: tackcfg.h,v 1.3 2026/11/14 18:52:36 tom Exp $ */
 
 #ifndef TACK_CFG_H_incl
 #define TACK_CFG_H_incl 1
@@ -80,7 +80,7 @@
 #include <string.h>
 #include <signal.h>		/* include before curses.h to work around glibc bug */
 
-#if defined(NCURSES_VERSION) && defined(HAVE_TERM_ENTRY_H)
+#if defined(NCURSES) && defined(HAVE_TERM_ENTRY_H)
 #include <term_entry.h>		/* this includes curses.h and term.h */
 #define TACK_CAN_EDIT 1
 #else
