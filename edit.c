@@ -24,7 +24,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: edit.c,v 1.55 2026/11/14 20:24:18 tom Exp $")
+MODULE_ID("$Id: edit.c,v 1.57 2026/12/14 09:23:58 tom Exp $")
 
 /*
  * These are adapted from tic.h
@@ -326,13 +326,13 @@ user_modified(void)
 {
     int i;
 
-    for (i = 0; i < MAX_BOOLEAN; i++) {
+    for (i = 0; i < (int) MAX_BOOLEAN; i++) {
 	int v = (i == xon_index) ? xon_shadow : get_newer_boolean(i);
 	if (get_saved_boolean(i) != v) {
 	    return TRUE;
 	}
     }
-    for (i = 0; i < MAX_NUMBERS; i++) {
+    for (i = 0; i < (int) MAX_NUMBERS; i++) {
 	if (get_saved_number(i) != get_newer_number(i)) {
 	    return TRUE;
 	}
@@ -523,12 +523,12 @@ show_report(
     alloc_arrays();
     flag = t->flags & 255;
     nc = 0;
-    for (i = 0; i < MAX_BOOLEAN; i++) {
+    for (i = 0; i < (int) MAX_BOOLEAN; i++) {
 	if (flag_boolean[i] & flag) {
 	    nx[nc++] = boolnames[i];
 	}
     }
-    for (i = 0; i < MAX_NUMBERS; i++) {
+    for (i = 0; i < (int) MAX_NUMBERS; i++) {
 	if (flag_numbers[i] & flag) {
 	    nx[nc++] = numnames[i];
 	}
@@ -690,10 +690,10 @@ edit_init(void)
 
 #if TACK_CAN_EDIT
     copy_termtype(&original_term, CUR_TP);
-    for (i = 0; i < MAX_BOOLEAN; i++) {
+    for (i = 0; i < (int) MAX_BOOLEAN; i++) {
 	set_saved_boolean(i, get_newer_boolean(i));
     }
-    for (i = 0; i < MAX_NUMBERS; i++) {
+    for (i = 0; i < (int) MAX_NUMBERS; i++) {
 	set_saved_number(i, get_newer_number(i));
     }
 #endif
@@ -913,12 +913,12 @@ save_info(
     (void) fprintf(fp, "%s|%s,\n", tty_basename, longname());
 
     display_lines = 0;
-    for (i = 0; i < MAX_BOOLEAN; i++) {
+    for (i = 0; i < (int) MAX_BOOLEAN; i++) {
 	if (i == xon_index ? xon_shadow : get_newer_boolean(i)) {
 	    save_info_string(boolnames[i], fp);
 	}
     }
-    for (i = 0; i < MAX_NUMBERS; i++) {
+    for (i = 0; i < (int) MAX_NUMBERS; i++) {
 	if (get_newer_number(i) >= 0) {
 	    sprintf(buf, "%s#%d", numnames[i], get_newer_number(i));
 	    save_info_string(buf, fp);
@@ -1003,19 +1003,19 @@ show_info(
 
     display_lines = 1;
     start_display = 1;
-    for (i = 0; i < MAX_BOOLEAN; i++) {
+    for (i = 0; i < (int) MAX_BOOLEAN; i++) {
 	if ((i == xon_index) ? xon_shadow : get_newer_boolean(i)) {
 	    send_info_string(boolnames[i], ch);
 	}
     }
-    for (i = 0; i < MAX_NUMBERS; i++) {
+    for (i = 0; i < (int) MAX_NUMBERS; i++) {
 	if (get_newer_number(i) >= 0) {
 	    sprintf(buf, "%s#%d", numnames[i], get_newer_number(i));
 	    send_info_string(buf, ch);
 	}
     }
     for (i = 0; i < (int) MAX_STRINGS; i++) {
-	char *value = get_newer_string(i);
+	const char *value = get_newer_string(i);
 	if (value) {
 	    sprintf(buf, "%s=%s", STR_NAME(i), print_expand(value));
 	    send_info_string(buf, ch);
@@ -1308,13 +1308,13 @@ show_untested(
 
     alloc_arrays();
     ptextln("Caps that are defined but cannot be tested:");
-    for (i = 0; i < MAX_BOOLEAN; i++) {
+    for (i = 0; i < (int) MAX_BOOLEAN; i++) {
 	if (flag_boolean[i] == 0 && get_newer_boolean(i)) {
 	    sprintf(temp, "%s ", boolnames[i]);
 	    ptext(temp);
 	}
     }
-    for (i = 0; i < MAX_NUMBERS; i++) {
+    for (i = 0; i < (int) MAX_NUMBERS; i++) {
 	if (flag_numbers[i] == 0 && get_newer_number(i) >= 0) {
 	    sprintf(temp, "%s ", numnames[i]);
 	    ptext(temp);
@@ -1342,10 +1342,10 @@ show_changed(
 		int *ch)
 {
     int i, header = 1;
-    static char title[] = "                     old value   cap  new value";
+    static const char title[] = "                     old value   cap  new value";
     char abuf[TEMP_SIZE];
 
-    for (i = 0; i < MAX_BOOLEAN; i++) {
+    for (i = 0; i < (int) MAX_BOOLEAN; i++) {
 	int v = (i == xon_index) ? xon_shadow : get_newer_boolean(i);
 	if (get_saved_boolean(i) != v) {
 	    if (header) {
@@ -1357,7 +1357,7 @@ show_changed(
 	    ptextln(temp);
 	}
     }
-    for (i = 0; i < MAX_NUMBERS; i++) {
+    for (i = 0; i < (int) MAX_NUMBERS; i++) {
 	if (get_saved_number(i) != get_newer_number(i)) {
 	    if (header) {
 		ptextln(title);
@@ -1531,12 +1531,11 @@ build_change_menu(
 		     TestMenu * m)
 {
     int i, j;
-    char *s;
 
     for (i = j = 0; i < txp; i++) {
 	int k;
 	if ((k = tx_index[i]) >= 0) {
-	    s = form_terminfo(tx_cap[i]);
+	    char *s = form_terminfo(tx_cap[i]);
 	    s[40] = '\0';
 	    sprintf(change_pad_text[j], "%c) (%s) %s",
 		    'a' + j, STR_NAME(k), s);

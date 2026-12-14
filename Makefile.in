@@ -1,6 +1,6 @@
-# $Id: Makefile.in,v 1.62 2021/06/19 22:58:22 tom Exp $
+# $Id: Makefile.in,v 1.65 2026/12/14 08:53:44 tom Exp $
 ##############################################################################
-# Copyright 2020,2021 Thomas E. Dickey                                       #
+# Copyright 2020-2021,2026 Thomas E. Dickey                                  #
 # Copyright 1997-2015,2017 Free Software Foundation, Inc.                    #
 #                                                                            #
 # Permission is hereby granted, free of charge, to any person obtaining a    #
@@ -165,11 +165,16 @@ DEPS_TACK = \
 	$(MODEL)/menu$o \
 	$(MODEL)/modes$o \
 	$(MODEL)/output$o \
+	$(MODEL)/regex$o \
 	$(MODEL)/pad$o \
 	$(MODEL)/scan$o \
 	$(MODEL)/sync$o \
 	$(MODEL)/sysdep$o \
 	$(MODEL)/tack$o
+
+DEPS_HEAD = \
+	$(srcdir)/tack.h \
+	tackgen.h
 
 tack$x: $(DEPS_TACK) @NCURSES_TREE@$(DEPS_CURSES)
 	@ECHO_LINK@ $(LINK) $(DEPS_TACK) $(LDFLAGS_DEFAULT) -o $@
@@ -199,6 +204,7 @@ mostlyclean ::
 
 clean :: mostlyclean
 	-sh -c "if test -n '$x' ; then $(MAKE) clean x=''; fi"
+	-rm -f test_*
 	-rm -f $(MODEL)/*$o
 	-rm -f $(PROGS) tackgen$x tackgen.h
 	-rm -rf .libs
@@ -208,8 +214,11 @@ distclean :: clean
 	-rm -f config.cache config.status config.log *.out man2html.tmp
 	-rm -f Makefile
 
-check:
-	@echo "** no self-test available"
+test_regex : regex.c $(DEPS_HEAD)
+	$(CC) -o $@ $(CFLAGS) $(CPPFLAGS) -DTEST_DRIVER regex.c
+
+check:	test_regex
+	./test_regex regex.test
 
 realclean :: distclean
 

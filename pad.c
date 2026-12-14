@@ -1,5 +1,5 @@
 /*
-** Copyright 2020,2024,2025 Thomas E. Dickey
+** Copyright 2020-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2010,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -22,7 +22,7 @@
 #include <tack.h>
 #include <time.h>
 
-MODULE_ID("$Id: pad.c,v 1.20 2025/04/26 23:32:28 tom Exp $")
+MODULE_ID("$Id: pad.c,v 1.21 2026/12/10 00:42:05 tom Exp $")
 
 /* test the pad counts on the terminal */
 
@@ -1852,7 +1852,9 @@ pad_crash(
 	     int *state,
 	     int *ch)
 {
+#ifdef NCURSES_VERSION
     char save_xon_xoff;
+#endif
 
     if (!clear_screen) {
 	ptext("(clear) Clear-screen not present.  ");
@@ -1865,7 +1867,7 @@ pad_crash(
 		      "(clear) Clear-screen start crash testing")) {
 	return;
     }
-    save_xon_xoff = xon_xoff;
+    ChangeTermInfo(save_xon_xoff, xon_xoff);
     ChangeTermInfo(xon_xoff, 1);
     pad_test_startup(0);
     do {

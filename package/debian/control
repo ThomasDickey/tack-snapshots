@@ -1,10 +1,10 @@
 Source: tack
 Maintainer: Thomas E. Dickey <dickey@invisible-island.net>
-Section: misc
+Section: utils
 Priority: optional
-Standards-Version: 4.6.0.1
-Build-Depends: debhelper (>= 5)
-Homepage: http://invisible-island.net/ncurses/
+Standards-Version: 4.7.4
+Build-Depends: debhelper-compat (= 13)
+Homepage: https://invisible-island.net/ncurses/
 
 Package: tack
 Architecture: any

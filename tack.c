@@ -23,7 +23,7 @@
 #include <stdarg.h>
 #include <unistd.h>
 
-MODULE_ID("$Id: tack.c,v 1.46 2026/11/14 19:42:15 tom Exp $")
+MODULE_ID("$Id: tack.c,v 1.47 2026/12/09 23:45:30 tom Exp $")
 
 /*
    This program is designed to test terminfo, not curses.  Therefore
@@ -600,7 +600,7 @@ TackMsg(const char *fmt, ...)
 #endif
 
 static char *
-validate_term(char *value)
+validate_term(const char *value)
 {
     const char *result = NULL;
     if (value != NULL && *value != '\0' && strlen(value) <= 128) {
@@ -699,7 +699,6 @@ main(int argc, char *argv[])
 
     put_str("\nTerminal test complete\n");
     bye_kids(EXIT_SUCCESS);
-    ExitProgram(EXIT_SUCCESS);
 }
 
 #if NO_LEAKS

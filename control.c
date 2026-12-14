@@ -1,5 +1,5 @@
 /*
-** Copyright 2017-2020,2025 Thomas E. Dickey
+** Copyright 2017-2025,2026 Thomas E. Dickey
 ** Copyright 1997-2015,2017 Free Software Foundation, Inc.
 **
 ** This file is part of TACK.
@@ -25,7 +25,7 @@
 #include <sys/time.h>
 #endif
 
-MODULE_ID("$Id: control.c,v 1.22 2025/04/27 17:15:43 tom Exp $")
+MODULE_ID("$Id: control.c,v 1.23 2026/12/10 00:41:43 tom Exp $")
 
 /* terminfo test program control subroutines */
 
@@ -178,7 +178,7 @@ msec_cost(
 	     const char *const cap,
 	     int affcnt)
 {
-    int dec, value, total, star, ch;
+    int total;
     const char *cp;
 
     if (!cap) {
@@ -187,8 +187,10 @@ msec_cost(
     total = 0;
     for (cp = cap; *cp; cp++) {
 	if (*cp == '$' && cp[1] == '<') {
-	    star = 1;
-	    value = dec = 0;
+	    int ch;
+	    int dec = 0;
+	    int value = 0;
+	    int star = 1;
 	    for (cp += 2; (ch = *cp); cp++) {
 		if (ch >= '0' && ch <= '9') {
 		    value = value * 10 + (ch - '0');
@@ -499,7 +501,7 @@ static void
 show_cap_results(
 		    int x)
 {
-    TestResults *r;		/* a result */
+    const TestResults *r;	/* a result */
 
     alloc_arrays();
     if ((r = pads[x])) {

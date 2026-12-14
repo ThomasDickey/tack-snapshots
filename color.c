@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: color.c,v 1.21 2026/11/14 19:41:08 tom Exp $")
+MODULE_ID("$Id: color.c,v 1.22 2026/12/09 23:48:28 tom Exp $")
 
 /*
  * Color terminal tests.  Has only one entry point: test_color().
@@ -317,13 +317,13 @@ init_palette(void)
 static int
 load_palette(int n)
 {				/* load the color palette */
-    int rgb;
-
     for (;;) {
 	if (pairs_used >= n) {
 	    return FALSE;
 	}
 	if (set_a_foreground || set_foreground) {
+	    int rgb;
+
 	    if (pairs_used >= max_colors) {
 		return FALSE;
 	    }
@@ -499,8 +499,7 @@ dump_colors(void)
 				   pattern */
     static const int xmap[8] =
     {0, 3, 4, 7, 1, 2, 5, 6};
-    int xi, xj, width, p, cs;
-    int found_one;
+    int xi, xj, width, cs;
 
     cs = color_step <= 125 ? 125 : color_step;
     width = (1000 / cs) + 1;
@@ -508,14 +507,14 @@ dump_colors(void)
 	int i = (xi & 8) ? xi ^ 15 : xi;
 	R = i * cs;
 	if (R <= 1000) {
-	    found_one = FALSE;
+	    int found_one = FALSE;
 	    for (xj = 0; xj < 32; xj++) {
 		int j = ((xj & 8) ? xj ^ 15 : xj) & 7;
 		int k = xmap[((xi >> 1) & 4) + (xj >> 3)];
 		G = j * cs;
 		B = k * cs;
 		if (G <= 1000 && B <= 1000) {
-		    p = (k * width + j) * width + i;
+		    int p = (k * width + j) * width + i;
 		    if (set_a_background) {
 			if (p >= max_colors) {
 			    continue;

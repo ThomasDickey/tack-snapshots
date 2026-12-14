@@ -18,7 +18,7 @@
 ** Boston, MA 02110-1301, USA
 */
 
-/* $Id: tackcfg.h,v 1.3 2026/11/14 18:52:36 tom Exp $ */
+/* $Id: tackcfg.h,v 1.4 2026/12/14 21:46:23 tom Exp $ */
 
 #ifndef TACK_CFG_H_incl
 #define TACK_CFG_H_incl 1
@@ -74,6 +74,7 @@
 #endif
 
 #include <sys/types.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <ctype.h>
@@ -82,6 +83,8 @@
 
 #if defined(NCURSES) && defined(HAVE_TERM_ENTRY_H)
 #include <term_entry.h>		/* this includes curses.h and term.h */
+#include <curses.h>
+#include <term.h>
 #define TACK_CAN_EDIT 1
 #else
 #define TACK_CAN_EDIT 0

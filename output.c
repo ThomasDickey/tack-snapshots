@@ -23,7 +23,7 @@
 #include <tack.h>
 #include <time.h>
 
-MODULE_ID("$Id: output.c,v 1.33 2026/11/14 19:42:15 tom Exp $")
+MODULE_ID("$Id: output.c,v 1.34 2026/12/09 23:44:51 tom Exp $")
 
 /* globals */
 long char_sent;			/* number of characters sent */
@@ -570,7 +570,7 @@ expand(const char *s)
 }
 
 char *
-print_expand(char *s)
+print_expand(const char *s)
 {				/* convert the string to 7-bit printable form */
     static char buf[4096];
     char *t;

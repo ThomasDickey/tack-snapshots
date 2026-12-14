@@ -1,3 +1,89 @@
+2026-12-14  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* package/debian/rules: use hardening flags
+
+	* tackcfg.h: MacOS build-fix
+
+	* package/debian/changelog, package/tack.spec, tack.h: bump
+
+	* configure: regen
+
+	* configure.in: using AC_SETUP_DEFS
+
+	* configure.in: autoconf naming.
+
+	* package/debian/copyright: s/http/https/
+
+	* package/debian/control: update standards
+
+	* edit.c, regex.c: gcc warning
+
+	* regex.c: disallow repeated "+"
+	disallow unescaped "{" or "}" outside of character classes
+
+	* Makefile.in: add header dependencies for test_regex
+
+2026-12-13  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* regex.c: gcc warning
+
+	* package/debian/changelog, package/tack.spec, tack.h: bump
+
+	* tack.1:
+	outline the scheme used for regular expressions in matching responses
+
+	* tack.1: update TH parameters
+
+	* regex.test: provide examples for otty, hp, xterm-8bit
+
+	* package/debian/copyright:
+	use the FSF's web address instead of the street address
+
+	* regex.c: add debug logging to show regerror()
+
+	* regex.test: fix an escaped '\'
+
+2026-12-12  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* regex.test: add examples for the terminals which support u8/rv/xr
+
+2026-12-11  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* regex.test:
+	add some patterns which may not be testable, but are useful examples
+
+	* regex.c: make test-driver's output more readable
+
+	* regex.test: add regex's from ncurses terminfo.src
+
+2026-12-10  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* regex.c: gcc warnings
+
+	* regex.c: test-driver "-d" option
+
+	* Makefile.in: provide a simple "check" target
+
+	* regex.c: provide a simple test-driver
+
+	* regex.test: add "name:" to test data
+
+	* regex.test: testcases for test_regex
+
+2026-12-09  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* modules, Makefile.in: move regular-expression code to regex.c
+
+	* regex.c: regular-expression matching
+
+	* sysdep.c: move regular-expression code to regex.c
+
+	* package/debian/changelog, package/tack.spec, tack.h: bump
+
+	* pad.c, menu.c, control.c, fun.c, edit.c, color.c, tack.h, init.c,
+	  tack.c, output.c, ansi.c, sync.c:
+	cppcheck
+
 2026-11-14  Thomas E. Dickey  <dickey@invisible-island.net>
 
 	* package/debian/copyright, package/debian/changelog, package/tack.spec,

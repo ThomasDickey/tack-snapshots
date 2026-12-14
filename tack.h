@@ -19,7 +19,7 @@
 ** Boston, MA 02110-1301, USA
 */
 
-/* $Id: tack.h,v 1.112 2026/11/14 21:17:14 tom Exp $ */
+/* $Id: tack.h,v 1.116 2026/12/14 21:23:46 tom Exp $ */
 
 #ifndef NCURSES_TACK_H_incl
 #define NCURSES_TACK_H_incl 1
@@ -28,7 +28,7 @@
 
 #define MAJOR_VERSION 1
 #define MINOR_VERSION 11
-#define PATCH_VERSION 20261114
+#define PATCH_VERSION 20261214
 
 #include <tackcfg.h>
 
@@ -385,7 +385,7 @@ extern char *expand(const char *);
 extern char *expand_command(const char *);
 extern char *expand_to(char *, int);
 extern char *hex_expand_to(char *, int);
-extern char *print_expand(char *);
+extern char *print_expand(const char *);
 extern int getchp(int);
 extern int getnext(int);
 extern int log_chr(FILE *, int, int);
@@ -491,7 +491,7 @@ extern const char *safe_tgets(NCURSES_CONST char *);
 extern void reset_init(void);
 extern void display_basic(void);
 extern void charset_can_test(void);
-extern void curses_setup(char *);
+extern void curses_setup(const char *);
 extern GCC_NORETURN void bye_kids(int);
 
 /* scan.c */

@@ -26,7 +26,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: init.c,v 1.48 2026/11/14 19:41:08 tom Exp $")
+MODULE_ID("$Id: init.c,v 1.49 2026/12/09 23:46:10 tom Exp $")
 
 FILE *debug_fp;
 char temp[TEMP_SIZE];
@@ -398,7 +398,7 @@ init_baudrate(void)
 */
 void
 curses_setup(
-		char *exec_name)
+		const char *exec_name)
 {
     int status;
     char *tty_name;

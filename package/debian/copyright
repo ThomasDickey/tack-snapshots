@@ -1,4 +1,4 @@
-Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: tack
 Upstream-Contact: Thomas E. Dickey <dickey@invisible-island.net>
 Source: https://invisible-island.net/ncurses/tack/
@@ -17,8 +17,8 @@ License: GPL-2
  GNU General Public License for more details.
  .
  You should have received a copy of the GNU General Public License
- along with this program; if not, write to the Free Software
- Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.
+ along with this program; see the file COPYING.  If not, see
+ <https://www.gnu.org/licenses/>.
 
 Files: aclocal.m4
 License: other-BSD

@@ -1,5 +1,5 @@
 .\"***************************************************************************
-.\" Copyright 2020-2024,2025 Thomas E. Dickey                                *
+.\" Copyright 2020-2025,2026 Thomas E. Dickey                                *
 .\" Copyright 1997-2011,2017 Free Software Foundation, Inc.                  *
 .\"                                                                          *
 .\" Permission is hereby granted, free of charge, to any person obtaining a  *
@@ -27,8 +27,8 @@
 .\" authorization.                                                           *
 .\"***************************************************************************
 .\"
-.\" $Id: tack.1,v 1.14 2025/04/27 16:51:28 tom Exp $
-.TH tack 1 2025-04-27 "terminfo action checker" "User commands"
+.\" $Id: tack.1,v 1.16 2026/12/14 01:02:56 tom Exp $
+.TH tack 1 2026-12-13 "terminfo action checker" "User commands"
 .ds n 5
 .
 .ie \n(.g \{\
@@ -444,14 +444,126 @@ to get more accurate results.
 System load will also effect the
 results (a heavily loaded system will not stress the
 terminal as much, possibly leading to pad timings that are too short).
+.SH "TERMINFO EXTENSIONS"
+\fBTack\fP uses the terminal description for its tests.
+A few are special, because they use non-standard terminal capabilities.
+There are several pairs of \fIquery\fP and \fIresponse\fP strings
+which are defined by \fBtack\fP:
+.TP 5
+u7 / u6
+The cursor position (e.g., ECMA-48 DSR 6) and its response
+could be useful in testing.
+.IP
+Because some very old terminal varieties
+(i.e., pre-ECMA-48)
+do not yield to this simple approach,
+\fBtack\fP does not rely upon the pair in its tests.
+Even in the ECMA-48 scheme,
+some work is required to account for zero-based or one-based coordinates.
+.IP
+On the other hand,
+\fBncurses\fP does the required work for decoding
+ECMA-48 responses of the u7/u6 pair for initializing serial terminals.
+.TP 5
+u9 / u8
+The enquire string is more useful in \fBtack\fP,
+because it can be used for synchronization.
+For terminals which follow ECMA-48,
+this is the \fIdevice attributes\fP (DA) string.
+Its response has a predictable syntax,
+which can be tested.
+Pre-ECMA-48 terminals often support an analogous control sequence.
+.IP
+The response to u9, \fIu8\fP, may hold data.
+.TP 5
+RV / rv
+For terminals which are compatible with DEC VT220,
+this is the secondary \fIdevice attributes\fP (DA2) string.
+Most terminal emulators which actually are VT100 variants
+imitate xterm's use of DA2 to respond in VT100 mode.
+The secondary device attributes provide more information
+about the DEC terminal type,
+and its firmware version.
+As used by xterm, that firmware version is repurposed
+as the terminal emulator's version.
+.IP
+Again, the data contained in the response \fIrv\fP is useful in testing.
+.TP 5
+XR / xr
+Because xterm's response strings are often copied
+without regard for a terminal emulator's actual capabilities,
+a new control and response was proposed which asks the terminal
+(emulator) for its actual name and version.
+.IP
+The response to \fIXR\fP (i.e., \fIxr\fP) contains data.
+In this case, the data is free-format text.
+The other responses hold a set of decimal integers separated by punctuation.
+.PP
+In each case, the data contained in control responses
+(\fIu8\fP, \fIrv\fP, \fIxr\fP)
+is only useful if the response has the expected format and
+the data can be extracted without delving into the behavior
+of diverse applications.
+The initial approach by \fBtack\fP was to define the response
+strings as if they were formatted by \fBtparm\fP(3),
+and analyze the responses to infer the parameters
+that would produce the string.
+That did not work well when the number of parameters was not fixed.
+.PP
+Currently \fBtack\fP uses a mixture of terminfo syntax
+with elements of regular expressions,
+which it transforms into a regular expression for validating the response.
+\fBTack\fP distinguishes those elements by escaping;
+.bP
+When the response is a fixed string,
+no regular expression elements are needed, and
+the pattern looks like ordinary terminfo.
+.bP
+When regular expressions are needed,
+those use syntax which is different from ordinary terminfo.
+.PP
+Here are some examples of regular expression elements used by \fBtack\fP:
+.TP 5
+\\\\
+A doubled backslash is used to insert a single backslash,
+e.g., to escape a single character.
+This applies to both terminfo and the regular expressions.
+.TP 5
+\\\\\\\\
+Four backslashes are needed to insert an escaped backslash into the pattern.
+Again, this applies to both terminfo and the regular expressions.
+.TP 5
+\\E\\[H
+The terminfo \*(``\\E\*('' (escape) is recognized,
+as are \\t, \\r, \\n and the \*(``^\*('' control prefix.
+But square brackets \*(``[\*('' and \*(``]\*('' must be escaped.
+.TP 5
+[0\-9]
+This becomes the regular expression \*(``[0\-9]+\*(''
+.TP 5
+%[;0\-9]
+A \*(``%\*('' before the square bracket is preferred.
+.TP 5
+(%[;0\-9])
+Capture groups are allowed.
+.TP 5
+\\(%[;0\-9]\\)
+Parentheses must be escaped to distinguish them from capture groups.
+.PP
+In this version of \fBtack\fP, other repetition types are not supported
+because they are not needed for the existing terminal responses.
 .SH FILES
 .TP 12
 tack.log
-If logging is enabled then all characters written to the terminal
+If logging is enabled with the \*(``\-l\*('' option
+then all characters written to the terminal
 will also be written to the log file.
 This gives you the ability
 to see how the tests were performed.
-This feature is disabled by default.
+.TP 12
+debug.log
+The debug log is enabled with the \*(``\-d\*('' option.
+It provides lower-level information useful for developing \fBtack\fP.
 .TP 12
 .I "term"
 If you make changes to the terminfo entry \fBtack\fR will save

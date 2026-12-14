@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: ansi.c,v 1.24 2026/11/14 19:41:08 tom Exp $")
+MODULE_ID("$Id: ansi.c,v 1.25 2026/12/09 23:42:01 tom Exp $")
 
 /*
  * Standalone tests for ANSI terminals.  Three entry points:
@@ -174,7 +174,7 @@ read_ansi(void)
 static int
 valid_mode(int expected)
 {
-    unsigned char *s;
+    const unsigned char *s;
     int ch, terminator;
 
     read_ansi();
@@ -187,7 +187,7 @@ valid_mode(int expected)
 
     s = pack_buf + 1;
     private_use = 0;
-    if ((*s >= '<') & (*s <= '?')) {
+    if ((*s >= '<') && (*s <= '?')) {
 	private_use = *s++;
     }
     terminator = 0;

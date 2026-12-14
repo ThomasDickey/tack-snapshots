@@ -23,7 +23,7 @@
 #include <tack.h>
 #include <time.h>
 
-MODULE_ID("$Id: sync.c,v 1.24 2026/11/14 19:42:15 tom Exp $")
+MODULE_ID("$Id: sync.c,v 1.25 2026/12/09 23:29:54 tom Exp $")
 
 /* terminal-synchronization and performance tests */
 
@@ -140,7 +140,9 @@ flush_input(void)
 static void
 probe_enq_ok(void)
 {
+#ifdef user8
     int len;
+#endif
 
     put_str("Testing ENQ/ACK, standby...");
     fflush(stdout);
@@ -168,8 +170,6 @@ probe_enq_ok(void)
 	putln(expand(tty_ACK));
 #ifdef user8
 	len = VALID_STRING(user8) ? (int) strlen(user8) : 0;
-#else
-	len = 0;
 #endif
 	sprintf(temp, "Length of ACK %d.", (int) strlen(tty_ACK));
 	ptextln(temp);

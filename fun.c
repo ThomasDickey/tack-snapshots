@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: fun.c,v 1.34 2026/11/14 19:41:08 tom Exp $")
+MODULE_ID("$Id: fun.c,v 1.35 2026/12/09 23:57:43 tom Exp $")
 
 #define COPY_1(target, source) sprintf(target, "%.*s", (int)sizeof(target) - 1, source)
 
@@ -527,7 +527,6 @@ funkey_meta(
 {
     if (has_meta_key) {
 	int i, j, k, len, pass;
-	const char *s;
 	char outbuf[256];
 
 	put_crlf();
@@ -559,6 +558,8 @@ funkey_meta(
 	    tc_putp(meta_on);
 
 	    for (i = j = k = len = 0; i != 'e' || j != 'n' || k != 'd';) {
+		const char *s;
+
 		i = j;
 		j = k;
 		k = getchp(ALLOW_PARITY);
