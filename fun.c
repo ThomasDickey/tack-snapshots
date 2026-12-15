@@ -21,7 +21,7 @@
 
 #include <tack.h>
 
-MODULE_ID("$Id: fun.c,v 1.35 2026/12/09 23:57:43 tom Exp $")
+MODULE_ID("$Id: fun.c,v 1.36 2026/12/15 01:30:00 tom Exp $")
 
 #define COPY_1(target, source) sprintf(target, "%.*s", (int)sizeof(target) - 1, source)
 
@@ -92,6 +92,15 @@ alloc_strings(void)
 }
 
 /*
+ * Check if the scan-code tables are loaded.
+ */
+static int
+ok_scan_codes(void)
+{
+    return (scan_down != NULL && scan_up != NULL && scan_name != NULL);
+}
+
+/*
 **	keys_tested(first-time, show-help, hex-output)
 **
 **	Display a list of the keys not tested.
@@ -134,6 +143,10 @@ keys_tested(
 	putln("The following keys have not been tested:");
     }
     if (scan_mode) {
+	if (!ok_scan_codes()) {
+	    putln("Scan mode is not initialized");
+	    return;
+	}
 	for (i = 0; scan_down[i]; i++) {
 	    if (!scan_tested[i]) {
 		if (hex_output) {
@@ -294,6 +307,8 @@ found_match(char *s, int hx, int cc)
 	return 0;
     }
     if (scan_mode) {
+	if (!ok_scan_codes())
+	    return 0;
 	for (j = f = 0; scan_down[j]; j++) {
 	    if (scan_length[j] == 0) {
 		continue;
@@ -927,7 +942,8 @@ tools_report(
 	    }
 	    put_str(expand(buf));
 	}
-	if (save_scan_mode &&
+	if (ok_scan_codes() &&
+	    save_scan_mode &&
 	    !strncmp(&txt[sizeof(txt) - 4], "scan", (size_t) 4)) {
 	    /* toggle scan mode */
 	    scan_mode = !scan_mode;

@@ -1,4 +1,13 @@
+2026-12-15  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* package/debian/changelog, package/tack.spec, tack.h: bump
+
 2026-12-14  Thomas E. Dickey  <dickey@invisible-island.net>
+
+	* Makefile.in: remove debug.log and tack.log in the "clean" rule
+
+	* fun.c:
+	check if the scan-code tables are loaded before attempting to use them
 
 	* package/debian/rules: use hardening flags
 

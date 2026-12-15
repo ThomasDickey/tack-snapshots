@@ -1,4 +1,4 @@
-# $Id: Makefile.in,v 1.65 2026/12/14 08:53:44 tom Exp $
+# $Id: Makefile.in,v 1.66 2026/12/15 01:38:12 tom Exp $
 ##############################################################################
 # Copyright 2020-2021,2026 Thomas E. Dickey                                  #
 # Copyright 1997-2015,2017 Free Software Foundation, Inc.                    #
@@ -204,7 +204,7 @@ mostlyclean ::
 
 clean :: mostlyclean
 	-sh -c "if test -n '$x' ; then $(MAKE) clean x=''; fi"
-	-rm -f test_*
+	-rm -f test_* debug.log tack.log
 	-rm -f $(MODEL)/*$o
 	-rm -f $(PROGS) tackgen$x tackgen.h
 	-rm -rf .libs

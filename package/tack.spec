@@ -1,9 +1,9 @@
 Summary:  terminfo action checker
 %global AppProgram tack
 %global AppVersion 1.11
-%global AppPatched 20261214
+%global AppPatched 20261215
 %global MySite https://invisible-island.net
-# $XTermId: tack.spec,v 1.44 2026/12/14 21:23:46 tom Exp $
+# $XTermId: tack.spec,v 1.45 2026/12/15 08:23:41 tom Exp $
 Name: %{AppProgram}
 Version: %{AppVersion}
 Release: %{AppPatched}
@@ -55,8 +55,8 @@ strip $RPM_BUILD_ROOT%{_bindir}/%{AppProgram}
 %changelog
 # each patch should add its ChangeLog entries here
 
-* Mon Dec 14 2026 Thomas E. Dickey
-- testing tack 1.11-20261214
+* Tue Dec 15 2026 Thomas E. Dickey
+- testing tack 1.11-20261215
 
 * Wed Jul 26 2017 Thomas Dickey
 - use system-defined build-flags
